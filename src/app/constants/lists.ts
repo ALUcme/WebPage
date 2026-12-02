@@ -102,3 +102,10 @@ export const instruc = [
     cont:''
   },
 ]
+
+export const fuente = [
+  {
+    titulo:'',
+    ref:''
+  },
+]

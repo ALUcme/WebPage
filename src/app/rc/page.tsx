@@ -4,8 +4,8 @@ import Fuentes from "../sections/fuentes/Fuentes";
 export default function page() {
     return (
         <main>
-            <Concluciones />
-            <Fuentes />
+            <Concluciones />    {/* listo */}
+            <Fuentes />         {/* listo */}
         </main>
     )
 }
