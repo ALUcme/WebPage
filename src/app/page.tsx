@@ -22,7 +22,7 @@ export default function Home() {
         <TextBox Content={Objetive4} list={true}/>
       </section>
       <section id="Diagrama">
-          <ImageBox  title="Diagrama de bloques" src=""/>
+          <ImageBox  title="Diagrama de bloques" src="@/assets/diagram.png"/>
       </section>
       <section id="Concluciones">
         <h1 className="title">Concluciones:</h1>
