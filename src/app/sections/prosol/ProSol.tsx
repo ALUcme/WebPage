@@ -3,7 +3,7 @@ import styles from "./prosol.module.css";
 export default function Prosol() {
   return (
     <section id="ProSol">
-      <h2 className={`title line`}>Problemas y Soluciones</h2>
+      <h2 className={`title line`}>Problemas y Soluciones:</h2>
 
       <div id={styles.table}>
         <div className={styles.tableWrapper}>

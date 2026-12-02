@@ -5,7 +5,7 @@ import styles from "./miembros.module.css";
 export default function Miembros() {
     return (
         <section id="Miembros" className={styles.integrants}>
-            <h1 className="title">Desarrolladores:</h1>
+            <h2 className={`title line`}>Desarrolladores:</h2>
             {Object.entries(integrants).map(([nombre, github]) => (
                 <PeelOff key={github} content={nombre} alt={github} /> 
             ))} 
