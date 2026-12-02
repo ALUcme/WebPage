@@ -20,6 +20,15 @@ export const NAV_SECTIONS = [
     ],
   },
   {
+    dir: "/tb",
+    name: "Test beanch",
+    links: [
+      { dir: "/tb#R", name: "Formato R" },
+      { dir: "/tb#I", name: "Formato I" },
+      { dir: "/tb#JBeq", name: "J - Beq" },
+    ],
+  },
+  {
     dir: "/rc",
     name: "Cierre",
     links: [
