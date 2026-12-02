@@ -55,7 +55,9 @@ export const CONCLUCIONES = [
     {
       miembro: 'Espinosa de los Monteros López javier Antonio',
       conclucion: [
-        {reg: 'Con la realización de este proyecto me fue más simple comprender el funcionamiento de la arquitectura de computadoras. Anteriormente ya había tenido contacto con el tema, pero no fue hasta esta práctica que mi conocimiento profundizó, pues al inicio solo entendía los ciclos de procesamiento, mas no lo que conllevaban ni cómo se realizaban. Esta práctica logró despertar en mí curiosidad por el funcionamiento interno de otros componentes y posiblemente profundice en ello durante las vacaciones.'}
+        {reg: 'Con anterioridad en mi vida estudiantil había estudiado la estructura de un procesador y comprendía hasta cierto punto cómo ejecutaban los ciclos de fetching, operación y guardado de la información, pero mi comprensión era bastante superficial; o al menos de eso me di cuenta al desarrollar el PC, pues conforme avanzaba fui entendiendo el ciclo de mejor forma.'},
+        {reg: 'Al diseñar el sistema de fetch, algo que me llamó mucho la atención es cómo, al estar cada instrucción compuesta por 4 bytes (32 bits), el incremento del contador permite avanzar ignorando los dos bits menos significativos para mantener la alineación en memoria; un detalle bastante ingenioso que me lleva a preguntarme si ese tamaño de palabra y salto de 4 en 4 se pensó desde el inicio aprovechando esa propiedad binaria o si se consolidó de forma natural durante la evolución de la arquitectura.'},
+        {reg: 'Por otro lado, esta nueva comprensión del funcionamiento interno de un CPU me motiva a explorar cómo operan otras arquitecturas, qué tan similares son entre sí y de qué manera cambian la fórmula para llegar a los mismos resultados por otros caminos.'}
       ]
     }
 ]
