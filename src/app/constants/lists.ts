@@ -1,34 +1,23 @@
-export const HamburgerList = [
+export const NAV_SECTIONS = [
   {
-      dir: './',
-      main: true,
-      name: 'Inicio'
-    },
-    {
-      dir: './#Miembros',
-      main: false,
-      name: 'Miembros'
-    },
-    {
-      dir: './#Objetivos',
-      main: false,
-      name: 'Objetivos'
-    },
-    {
-      dir: './#Diagrama',
-      main: false,
-      name: 'Diagrama'
-    },
-    {
-      dir: './#Concluciones',
-      main: false,
-      name: 'Concluciones'
-    },
-    {
-      dir: './psr',
-      main: true,
-      name: 'PSR'
-    }
+    dir: "/",
+    name: "Inicio",
+    links: [
+      { dir: "/#Miembros", name: "Miembros" },
+      { dir: "/#Objetivos", name: "Objetivos" },
+      { dir: "/#Diagrama", name: "Diagrama" },
+    ],
+  },
+  {
+    dir: "/psr",
+    name: "PSR",
+    links: [
+      { dir: "/psr#Problemas", name: "Problemas" },
+      { dir: "/psr#Soluciones", name: "Soluciones" },
+      { dir: "/psr#Fuentes", name: "Fuentes" },
+      { dir: "/psr#Concluciones", name: "Concluciones" },
+    ],
+  },
 ]
 
 export const integrants = {

@@ -1,51 +1,71 @@
-'use client'
+"use client";
+
+import { Fragment, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { SVGHambuerger } from "@/app/assets/svg/SVGHamburger";
-import { useState } from "react";
-import { HamburgerList } from "@/app/constants/lists";
-import styles from "./hamburger.module.css"
 import { SVGArrow } from "@/app/assets/svg/SVGArrow";
-import { useRouter } from "next/navigation";
-export default function Hamburger(){
-    const router = useRouter()
-    const [drop, setDrop] = useState(false)
+import { NAV_SECTIONS } from "@/app/constants/lists";
+import styles from "./hamburger.module.css";
 
-    const handleClick = (dir: string) => {
-        setDrop(false)
-        router.push(dir)
-    }
+export default function Hamburger() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const [drop, setDrop] = useState(false);
 
-    return(
-        <nav onClick={() => setDrop(!drop)} id={styles.wrapper} className={drop? '' : `pointer`}>
-            {drop?
-                <ul id={styles.list} className={styles.inline}>
-                    <li onClick={() => setDrop(!drop)} className={`${styles.list_item} pointer_conteiner`}><SVGArrow/> Cerrar</li>
-                    {HamburgerList.map(({ dir, name, main }) => (
-                        <li 
-                            key={dir} 
-                            className={
-                                main? `${styles.list_item_top} pointer_conteiner` :
-                                `${styles.list_item} pointer_conteiner`
-                            }
-                            onClick={() => handleClick(dir)}
-                        >
-                            {name}
-                        </li>
-                    ))} 
-                    <li className={`${styles.list_item_top} pointer_conteiner`}>
-                        <a 
-                            href="#Contacto"
-                            onClick={() => setDrop(!drop)}
-                            className={styles.navLink}
-                        >
-                            Contacto
-                        </a>
-                    </li>
-                </ul>
-            : 
-                <div className={styles.inline} id={styles.hamburger}>
-                    <SVGHambuerger/>
-                </div>
-            }
-        </nav>
-    )
+  const navigate = (dir: string) => {
+    setDrop(false);
+    router.push(dir);
+  };
+
+  return (
+    <nav
+      id={styles.wrapper}
+      className={drop ? "" : "pointer"}
+      onClick={() => !drop && setDrop(true)}
+    >
+      {drop ? (
+        <ul id={styles.list} className={styles.inline}>
+          <li
+            onClick={() => setDrop(false)}
+            className={`${styles.list_item_top} pointer_conteiner`}
+          >
+            <SVGArrow /> Cerrar
+          </li>
+
+          {NAV_SECTIONS.map(({ dir, name, links }) => (
+            <Fragment key={dir}>
+              <li
+                onClick={() => navigate(dir)}
+                className={`${styles.list_item_top} pointer_conteiner`}
+              >
+                {name}
+              </li>
+
+              {pathname === dir &&
+                links.map((sub) => (
+                  <li
+                    key={sub.dir}
+                    onClick={() => navigate(sub.dir)}
+                    className={`${styles.list_item} pointer_conteiner`}
+                  >
+                    {sub.name}
+                  </li>
+                ))}
+            </Fragment>
+          ))}
+
+          <li
+            onClick={() => navigate("#Contacto")}
+            className={`${styles.list_item_top} pointer_conteiner`}
+          >
+            Contacto
+          </li>
+        </ul>
+      ) : (
+        <div className={styles.inline} id={styles.hamburger}>
+          <SVGHambuerger />
+        </div>
+      )}
+    </nav>
+  );
 }

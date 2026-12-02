@@ -20,15 +20,15 @@
 }
 .list_item {
     width: 100%;
-    display: flex;
-    align-items: center;
     padding: 0.5em 1.1em;
     list-style: none;
+    color: var(--foreground-secondary);
     border-bottom: solid var(--conteiner) 0.2em;
 }
 
 .list_item_top {
     width: 100%;
+    display: flex;
     align-items: center;
     padding: 0.5em 0.75em;
     list-style: none;
@@ -41,4 +41,8 @@
     justify-content: center;
     width: 100%;
     border-inline: solid var(--foreground) 0.2em;
+}
+
+.navLink {
+    width: 100%;
 }
