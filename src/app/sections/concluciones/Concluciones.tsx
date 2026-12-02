@@ -6,7 +6,7 @@ export default function Concluciones() {
         <section id="Concluciones">
             <h1 className="title">Concluciones:</h1>
             {Object.entries(conclucions).map(([nombre, conc]) => (
-            <TextBox key={nombre} Title={nombre} Content={conc}/>
+                <TextBox key={nombre} Title={nombre} Content={conc}/>
             ))}
         </section>
     )

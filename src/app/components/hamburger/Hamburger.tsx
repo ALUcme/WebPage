@@ -22,7 +22,10 @@ export default function Hamburger(){
                 router.push("./#Objetivos")
                 break
             case 2: 
-                router.push('./#')
+                router.push('./#Diagrama')
+                break
+            case 3: 
+                router.push('./#Concluciones')
                 break
             default:
                 alert(index)

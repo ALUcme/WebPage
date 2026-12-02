@@ -3,7 +3,12 @@ import styles from './header.module.css'
 export default function Header() {
     return(
         <header id={styles.header}>
-          <div className={`${styles.leftcase} pointer`}><h3>ALUcme</h3></div>
+          <div className={`${styles.leftcase} pointer`}>
+            <a 
+              href='https://github.com/ALUcme'
+              className={styles.link}
+            >ALUcme</a>
+          </div>
           <div />
           <div>
             <Hamburger/>

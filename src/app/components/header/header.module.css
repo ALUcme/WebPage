@@ -18,3 +18,9 @@
   padding-right: 0.5em;
   border-right: solid 0.2em var(--foreground);
 }
+
+.link {
+  color: var(--foreground);
+  font-size: 1.5em;
+  font-weight: bold;
+}
