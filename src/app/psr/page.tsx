@@ -1,18 +1,16 @@
 import Diagrama from "../sections/diagrama/Diagrama";
 import Instrucciones from "../sections/instrucciones/Instrucciones";
 import Memorias from "../sections/memorias";
-import Problemas from "../sections/problemas/Problemas";
-import Soluciones from "../sections/soluciones/Soluciones";
+import Prosol from "../sections/prosol/ProSol";
 import Tabla from "../sections/tabla/Tabla";
 
 export default function page() {
     return (
         <main>
-            <Problemas />       {/* listo */}
-            <Soluciones />      {/* listo */}
-            <Memorias />
+            <Prosol />          {/* listo */}
+            <Memorias />        {/* listo */}
             <Instrucciones />   {/* listo */}
-            <Tabla /> 
+            <Tabla />           {/* listo */}
             <Diagrama />        {/* listo */}
         </main>
     )

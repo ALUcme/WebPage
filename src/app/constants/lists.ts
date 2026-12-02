@@ -12,8 +12,7 @@ export const NAV_SECTIONS = [
     dir: "/psr",
     name: "Desarrollo",
     links: [
-      { dir: "/psr#Problemas", name: "Problemas" },
-      { dir: "/psr#Soluciones", name: "Soluciones" },
+      { dir: "/psr#ProSol", name: "Problemas" },
       { dir: "/psr#Memorias", name: "Memorias" },
       { dir: "/psr#Instrucciones", name: "Instrucciones" },
       { dir: "/psr#Tabla", name: "Tabla" },
@@ -88,30 +87,75 @@ export const ORG_LINKS = [
   },
 ]
 
-export const problem = [
+export const INTRUC = [
   {
-    title: '',
-    cont: ''
+    title: "Formato R: add, sub, and, or, slt (opcode = 000000)",
+    cont: "Todas comparten opcode = 6'b000000 (RegDst=1, ALU_Src=0, en_BR=1, ALU_Op=3'b010) y se diferencian por el campo funct[5:0]: add (100000 → ALU_Ctl=010), sub (100010 → 110), and (100100 → 000), or (100101 → 001) y slt (101010 → 111). Escriben el resultado de la ALU en el registro destino rd.",
   },
-]
-
-export const solution = [
   {
-    title: '',
-    cont: ''
+    title: "addi (Add Immediate - Formato I | opcode = 001000)",
+    cont: "Suma un registro fuente rs con una constante de 16 bits extendida con signo (ExtOp=1, ALU_Src=1, RegDst=0, en_BR=1). Genera ALU_Op=3'b000 (ALU_Ctl=010) y guarda el resultado en rt.",
   },
-]
-
-export const instruc = [
   {
-    instruc: '',
-    cont: ''
+    title: "andi / ori (Lógicas con Inmediato - Formato I | opcode = 001100 / 001101)",
+    cont: "Operan rs contra un inmediato extendido con ceros (ExtOp=0, ALU_Src=1, en_BR=1) para evitar que el bit 15 en 1 se interprete como signo negativo. Usan ALU_Op=3'b011 (ALU_Ctl=000) para andi y ALU_Op=3'b100 (ALU_Ctl=001) para ori.",
   },
-]
-
-export const source = [
   {
-    titulo: '',
-    ref: ''
+    title: "slti (Set Less Than Immediate - Formato I | opcode = 001010)",
+    cont: "Compara con signo si rs < inmediato extendido (ExtOp=1, ALU_Src=1, en_BR=1, ALU_Op=3'b101 → ALU_Ctl=111). Escribe 1 en rt si la condición se cumple o 0 en caso contrario.",
+  },
+  {
+    title: "lw (Load Word - Formato I | opcode = 100011)",
+    cont: "Calcula la dirección base + desplazamiento en la ALU (ALU_Src=1, ALU_Op=3'b000 → suma), lee una palabra de Memoria_Datos (MemRead=1, MemWrite=0) y la carga en rt mediante MemToReg=1 y en_BR=1.",
+  },
+  {
+    title: "sw (Store Word - Formato I | opcode = 101011)",
+    cont: "Calcula la dirección base + desplazamiento (ALU_Src=1, ALU_Op=3'b000 → suma) y guarda el contenido de rt en Memoria_Datos en flanco de subida (MemWrite=1, MemRead=0, en_BR=0).",
+  },
+  {
+    title: "beq (Branch if Equal - Formato I | opcode = 000100)",
+    cont: "Resta rs y rt en la ALU (ALU_Src=0, ALU_Op=3'b001 → ALU_Ctl=110). Si son iguales (Zero=1) y Branch=1, el PC salta a PC + 4 + (inm << 2); no escribe en registros ni memoria (en_BR=0).",
+  },
+  {
+    title: "j (Jump - Formato J | opcode = 000010)",
+    cont: "Salto incondicional (Jump=1, en_BR=0, MemWrite=0) que redirige el flujo formando la dirección de 32 bits mediante {PC+4[31:28], indice_j, 2'b00}.",
+  },
+];
+
+export const MEMORIAS = [
+  {
+    title: "Unidad_Control (Tablero de interruptores)",
+    cont: "Analiza los 6 bits más significativos de la instrucción (opcode, bits 31:26) para activar o desactivar las señales del datapath: habilita la escritura en registros (en_BR), selecciona entre el segundo registro o el inmediato extendido (ALU_Src), controla la lectura/escritura en memoria (MemRead y MemWrite) y decide si al banco de registros regresa la memoria o la ALU (MemToReg).",
+  },
+  {
+    title: "ALU_Control (Traductor de operaciones)",
+    cont: "Recibe la señal general ALU_Op (3 bits) de la Unidad de Control junto con los 6 bits funct en instrucciones tipo R para generar el código exacto ALU_Ctl (3 bits). Ordena sumar (3'b010) en lw y sw para calcular la dirección base + desplazamiento, y restar (3'b110) en beq para activar la bandera Zero si ambos registros son iguales.",
+  },
+  {
+    title: "Memoria_Datos",
+    cont: "Almacena y recupera datos usando la dirección calculada por la ALU indexada por palabra (Address[7:2], ya que cada palabra mide 4 bytes). Escribe WriteData (registro rt) en el flanco de subida del reloj cuando MemWrite = 1 (sw) y entrega ReadData cuando MemRead = 1 (lw).",
+  },
+  {
+    title: "Siguiente_PC y Saltos (beq y j)",
+    cont: "Por defecto avanza de 4 en 4 bytes (PC + 4). En salto condicional (beq), si Branch = 1 y Zero = 1, suma PC + 4 más el inmediato extendido y desplazado (<< 2). En salto incondicional (j, Jump = 1), concatena los 4 bits altos de PC + 4 con el índice de 26 bits desplazado: {PC+4[31:28], indice_j, 2'b00}.",
+  },
+  {
+    title: "Organización y precarga de memorias (Instrucciones y Datos)",
+    cont: "El procesador sigue una arquitectura Harvard con memorias separadas de 32 bits por palabra: la Memoria de Instrucciones (inst_mem) es de solo lectura combinacional direccionada por PC[31:2] y se precarga al inicio de la simulación mediante $readmemh desde un archivo .mem con el código máquina en hexadecimal; la Memoria de Datos (Memoria_Datos) es de lectura combinacional (MemRead) y escritura síncrona (MemWrite) direccionada por palabra mediante Address[7:2].",
+  }
+];
+
+export const SOURCE = [
+  {
+    titulo: "Patterson, D. A., & Hennessy, J. L. — Computer Organization and Design: The Hardware/Software Interface (MIPS Edition)",
+    ref: "Referencia principal utilizada para el diseño del datapath monociclo de 32 bits, la codificación de instrucciones (Formatos R, I y J), la tabla de señales de la Unidad de Control y el cálculo de direcciones de salto (beq y j).",
+  },
+  {
+    titulo: "Material del curso — Arquitectura de Computadoras (Universidad de Guadalajara)",
+    ref: "Notas de clase, diagramas de bloques y especificaciones de prácticas para la implementación modular en Verilog HDL y validación mediante bancos de pruebas (testbenches).",
+  },
+  {
+    titulo: "IEEE Std 1364 — Verilog Hardware Description Language & Documentación de Simulación",
+    ref: "Estándar empleado para el modelado estructural y comportamental de los módulos (always @(*), flancos síncronos posedge clk y carga de memorias con $readmemh).",
   },
 ]

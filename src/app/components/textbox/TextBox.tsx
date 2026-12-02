@@ -8,8 +8,8 @@ interface TextBox {
 export default function TextBox({Title, Content, list = false, small = false}:TextBox){
     return(
         <div>
-            {Title && !small ? <h2 className='title'>{Title}</h2> : null}
-            {Title && small ? <p className={styles.smallTitle}>{Title}</p> : null}
+            {Title && !small ? <h3 className='title'>{Title}</h3> : null}
+            {Title && small ? <h4 className={styles.smallTitle}>{Title}</h4> : null}
             {list?
                 <p className={
                     small? `${styles.small} vin` 

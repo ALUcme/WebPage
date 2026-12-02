@@ -5,11 +5,11 @@ import { CONCLUCIONES } from "@/app/constants/lists";
 export default function Concluciones() {
   return (
     <section id="Concluciones">
-      <h1 className="title">Concluciones:</h1>
+      <h2 className={`title line`}>Concluciones:</h2>
 
       {CONCLUCIONES.map(({ miembro, conclucion }) => (
         <Fragment key={miembro}>
-          <h2 className="title">{miembro}</h2>
+          <h3 className="title">{miembro}</h3>
           {conclucion.map(({ reg }, index) =>
             reg ? (
               <TextBox key={`${miembro}-${index}`} Content={reg} />

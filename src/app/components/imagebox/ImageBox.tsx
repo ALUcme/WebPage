@@ -30,7 +30,7 @@ export default function ImageBox({
   return (
     <>
       <figure className={styles.container}>
-        {title && <h2 className="title">{title}</h2>}
+        {title && <h2 className={`title line`}>{title}</h2>}
         <Image
           src={src}
           alt={alt}
