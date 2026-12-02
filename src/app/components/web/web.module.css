@@ -1,0 +1,6 @@
+#web {
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    border-bottom: solid var(--foreground) 0.2rem;
+}

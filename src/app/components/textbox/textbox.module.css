@@ -4,6 +4,22 @@
     margin-top: 0.5em;
 }
 
+.small {
+    text-align: justify;
+    padding-inline: 0.5em;
+    margin-top: 0.5em;
+    font-size: 0.8rem;
+    color: var(--foreground-secondary);
+}
+
+.smallTitle {
+    text-align: start;
+    padding-inline: 0.5em;
+    margin-top: 0.5em;
+    font-size: 0.8rem;
+    color: var(--foreground-secondary-top);
+}
+
 .text {
   margin-inline: 1.5rem;
 }

@@ -3,6 +3,9 @@
   --foreground: #171717;
   --conteiner: #434242;
   --foreground-conteiner: #1a1a1a;
+  --foreground-secondary: #a7a5a5;
+  --foreground-secondary-top: #c4c4c4;
+  --green: #159c15;
 }
 
 .title {
