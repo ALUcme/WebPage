@@ -88,24 +88,30 @@ export const ORG_LINKS = [
   },
 ]
 
-export const prblm = [
-  {prblm:''},
+export const problem = [
+  {
+    title: '',
+    cont: ''
+  },
 ]
 
-export const slcn = [
-  {slcn:''},
+export const solution = [
+  {
+    title: '',
+    cont: ''
+  },
 ]
 
 export const instruc = [
   {
-    instruc:'',
-    cont:''
+    instruc: '',
+    cont: ''
   },
 ]
 
-export const fuente = [
+export const source = [
   {
-    titulo:'',
-    ref:''
+    titulo: '',
+    ref: ''
   },
 ]

@@ -1,12 +1,12 @@
 import TextBox from "@/app/components/textbox/TextBox";
-import { prblm } from "@/app/constants/lists";
+import { problem } from "@/app/constants/lists";
 
 export default function Problemas() {
     return (
         <section>
             <h2 className="title">Problemas</h2>
-            {prblm.map(({ prblm }, index) => (
-                <TextBox key={index} Content={prblm} list={true}/>
+            {problem.map(({ cont, title }, index) => (
+                <TextBox key={index} Title={title} Content={cont} list={true}/>
             ))}
         </section>
     )
