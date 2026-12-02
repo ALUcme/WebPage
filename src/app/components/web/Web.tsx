@@ -6,7 +6,7 @@ import { ORG_LINKS, TEAM_EMAILS } from "@/app/constants/lists";
 export default function Web() {
 
   return (
-    <section id={styles.web}>
+    <section id="Contacto" className={styles.web}>
       <Org name="ALUcme" link="https://github.com/ALUcme" repos={ORG_LINKS} />
       <CopyText title="Correos:" list={TEAM_EMAILS}/>
     </section>

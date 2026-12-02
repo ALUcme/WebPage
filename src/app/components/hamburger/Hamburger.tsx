@@ -9,36 +9,21 @@ export default function Hamburger(){
     const router = useRouter()
     const [drop, setDrop] = useState(false)
 
-    const manageDrop = () => {
-        setDrop(!drop)
-    }
-
-    const manageOpc = (index:number) => {
-        switch(index) {
-            case 0:
-                router.push("./#Miembros")
-                break
-            case 1:
-                router.push("./#Objetivos")
-                break
-            case 2: 
-                router.push('./#Diagrama')
-                break
-            case 3: 
-                router.push('./#Concluciones')
-                break
-            default:
-                alert(index)
-        }
-    }
-
     return(
-        <nav onClick={manageDrop} id={styles.wrapper} className={drop? '' : `pointer`}>
+        <nav onClick={() => setDrop(true)} id={styles.wrapper} className={drop? '' : `pointer`}>
             {drop?
                 <ul id={styles.list} className={styles.inline}>
-                    <li onClick={manageDrop} className={`${styles.list_item} pointer_conteiner`}><SVGArrow/> Cerrar</li>
-                    {HamburgerList.map((item, index) => (
-                        <li onClick={() => manageOpc(index)} className={`${styles.list_item} pointer_conteiner`} key={index}>{item}</li>
+                    <li onClick={() => setDrop(false)} className={`${styles.list_item} pointer_conteiner`}><SVGArrow/> Cerrar</li>
+                    {HamburgerList.map((item) => (
+                        <li key={item} className={`${styles.list_item} pointer_conteiner`}>
+                            <a
+                                href={`#${item}`}
+                                onClick={() => setDrop(false)}
+                                className={styles.navLink}
+                            >
+                                {item}
+                            </a>
+                        </li>
                     ))}
                 </ul>
             : 

@@ -2,7 +2,8 @@ export const HamburgerList = [
     'Miembros',
     'Objetivos',
     'Diagrama',
-    'Concluciones'
+    'Concluciones',
+    'Contacto'
 ]
 
 export const integrants = {
