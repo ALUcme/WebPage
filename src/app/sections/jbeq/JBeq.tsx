@@ -1,7 +1,11 @@
+import Doc from "@/app/components/doc/Doc";
+import { DOC } from "@/app/constants/lists";
+import image from "@/app/assets/image/gtk/JBeq.jpeg"
+
 export default function JBeq() {
     return(
         <section id="JBeq">
-            <h2 className={`title line`}>J - Beq</h2>
+            <Doc data={DOC[2]} src={image} />
         </section>
     )
 }

@@ -1,0 +1,33 @@
+.codwrapper {
+    width: 95%;
+    max-width: 100%;          /* Evita que exceda el ancho del contenedor padre en móvil */
+    box-sizing: border-box;   /* Incluye el border en el cálculo del 100% */
+    border-radius: 1em;
+    margin-top: 1em;
+    border: 0.2em solid var(--foreground-secondary);
+    height: fit-content;
+    margin-inline: 1.5rem;
+    overflow: hidden;         /* Mantiene limpias las esquinas redondeadas al hacer scroll */
+}
+
+.cod {
+    padding: 1em 0.75em;
+    border-end-start-radius: 1em;
+    border-end-end-radius: 1em;
+    background-color: var(--conteiner);
+    font-size: clamp(0.6rem, 1.5vw, 0.75rem); /* Mantiene 0.6rem en móvil y escala sutilmente en desktop */
+    overflow-x: auto;         /* Scroll horizontal interno solo si el código no cabe */
+    white-space: pre;         /* Preserva la indentación de Verilog sin partir líneas */
+    margin: 0;
+}
+
+.codwrapper > h5 {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0.5em 0.75em;
+    border-start-start-radius: 1em;
+    border-start-end-radius: 1em;
+    background-color: var(--foreground-conteiner);
+    border-bottom: 0.2em solid var(--foreground-secondary);
+}

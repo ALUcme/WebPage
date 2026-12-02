@@ -1,0 +1,36 @@
+.table {
+    width: 95%;
+}
+.twrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.res {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.imageconteiner {
+    width: 50%;
+}
+
+.reswrap {
+    width: 50%;
+    display: flex;
+    align-items: center;
+}
+
+@media (max-width: 767px) {
+    .res {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .res > div {
+        width: 100%;
+    }
+}

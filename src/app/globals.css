@@ -115,6 +115,9 @@ th {
   text-align: center;
   background-color: var(--foreground-conteiner);
 }
+h4 {
+    margin-bottom: 0.5em;
+}
 
 @media (prefers-color-scheme: dark) {
   html {

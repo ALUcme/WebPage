@@ -1,7 +1,11 @@
+import Doc from "@/app/components/doc/Doc";
+import { DOC } from "@/app/constants/lists";
+import image from "@/app/assets/image/gtk/i.jpeg"
+
 export default function FormI() {
     return(
         <section id="I">
-            <h2 className={`title line`}>Formato I</h2>
+            <Doc data={DOC[1]} src={image} />
         </section>
     )
 }
