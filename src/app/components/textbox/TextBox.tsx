@@ -7,7 +7,7 @@ interface TextBox {
 export default function TextBox({Title, Content, list = false}:TextBox){
     return(
         <>
-            {Title? <h2 className={`${styles.title} title`}>{Title}</h2> : null}
+            {Title? <h2 className='title'>{Title}</h2> : null}
             {list?
                 <p className={`${styles.content} vin`}>{Content}</p>
             :
