@@ -13,7 +13,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "ALUcme",
-  description: "Proyecto de la materia de Arquitectura de de computadoras",
+  description: "Proyecto de la materia de Arquitectura de computadoras",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

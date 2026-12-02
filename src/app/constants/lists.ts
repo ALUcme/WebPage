@@ -13,7 +13,7 @@ export const NAV_SECTIONS = [
     name: "Desarrollo",
     links: [
       { dir: "/psr#ProSol", name: "Problemas" },
-      { dir: "/psr#Memorias", name: "Memorias" },
+      { dir: "/psr#Modulos", name: "Módulos" },
       { dir: "/psr#Instrucciones", name: "Instrucciones" },
       { dir: "/psr#Tabla", name: "Tabla" },
       { dir: "/psr#Diagrama", name: "Diagrama" },
@@ -23,22 +23,33 @@ export const NAV_SECTIONS = [
     dir: "/rc",
     name: "Cierre",
     links: [
-      { dir: "/rc#Concluciones", name: "Concluciones" },
+      { dir: "/rc#Conclusiones", name: "Conclusiones" },
       { dir: "/rc#Fuentes", name: "Fuentes" },
     ]
   }
 ]
 
-export const integrants = {
+export const Objetive = {
+    Objetive: 'Diseñar, integrar y validar mediante simulación funcional un procesador monociclo basado en la arquitectura MIPS de 32 bits, demostrando el recorrido de datos, la sincronización por flanco de reloj y la generación de señales de control para la ejecución correcta de un conjunto de 13 instrucciones fundamentales (formatos R, I y J).',
+    points: [
+      {obj: 'Implementar los módulos fundamentales del datapath: Desarrollar e interconectar el Contador de Programa (PC), la memoria de instrucciones, el banco de 32 registros (garantizando la inmutabilidad de $zero), la ALU de 32 bits, la memoria de datos, los extensores de inmediato (con signo y con ceros), los multiplexores y la lógica de selección del siguiente PC.'},
+      {obj: 'Diseñar la unidad de control jerárquica: Establecer la decodificación de los campos opcode y funct mediante la Unidad de Control Principal y el Control de ALU para activar las rutas de datos y escrituras de estado correspondientes a cada instrucción.'},
+      {obj: 'Validar el conjunto de instrucciones y casos borde: Ejecutar pruebas reproducibles para las 13 instrucciones obligatorias (add, sub, slt, or, and, addi, slti, andi, ori, sw, lw, beq, j), verificando escenarios críticos como saltos condicionales tomados y no tomados, comparaciones con signo verdaderas y falsas, extensión de inmediatos negativos y protección de escritura en $zero.'},
+      {obj: 'Analizar y documentar el comportamiento temporal: Contrastar los resultados esperados frente a los obtenidos mediante tablas de validación y el análisis de formas de onda, evidenciando el flujo completo de ejecución para cada formato de instrucción.'},
+    ]
+}
+
+
+export const DEV = {
     'Mendoza Maciel Yara Abigail': 'yara200211',
     'Rodríguez López Rogelio Eduardo': 'rogeliorodriguez6539-sketch',
-    'Espinosa de los Monteros López javier Antonio': 'YuzelRose'
+    'Espinosa de los Monteros López Javier Antonio': 'YuzelRose'
 }
 
 export const CONCLUCIONES = [
     {
       miembro: 'Mendoza Maciel Yara Abigail',
-      conclucion: [
+      conclusion: [
         {reg: 'Extensión correcta de inmediatos (Extensor_Inmediato): Se comprobó que diferenciar entre extensión con signo (ExtOp = 1) y extensión con ceros (ExtOp = 0) es indispensable en MIPS. Esto permitió operar correctamente constantes negativas en addi y slti, evitando que valores altos en instrucciones lógicas como andi y ori (con el bit 15 en 1) se interpretaran por error como números negativos.'},
         {reg: 'Operaciones aritméticas, lógicas y de comparación (ALUMIPS): La ALU respondió de forma precisa a los códigos de control (ALUctl), resolviendo tanto operaciones básicas como comparaciones con signo ($signed(A) < $signed(B) en slt/slti) y activando la bandera Zero exactamente cuando la resta da cero para habilitar los saltos condicionales (beq).'},
         {reg: 'Sincronización y alineación en memoria (Memoria_Datos): Implementar escritura síncrona en el flanco de subida del reloj (MemWrite) y lectura combinacional (MemRead) direccionada por palabra (Address[7:2]) garantizó que las instrucciones sw y lw guardaran y recuperaran datos sin conflictos ni desfases de ciclo.'},
@@ -47,13 +58,15 @@ export const CONCLUCIONES = [
     },
     {
       miembro: 'Rodríguez López Rogelio Eduardo',
-      conclucion: [
-        {reg: ''}
+      conclusion: [
+        {reg: "La verdad, lo más fácil de mi parte fue armar la lógica de control en sí: una vez que entiendes qué hace cada señal, el código sale bastante directo y limpio. Lo más complejo fue cuadrar todo el rompecabezas en conjunto —que las direcciones de memoria, los desplazamientos de bits y los saltos encajaran en un solo ciclo de reloj sin que nada se pisara— y además explicarlo de forma que se entendiera sin enredos."},
+        {reg: "Los retos estuvieron en los detalles finos: revisar que todo cuadrara al integrar en el MIPS_Top, cubrir bien los casos clave en las pruebas y acomodar la simulación y las capturas para que se vieran claras. Lo más interesante fue ver cómo una simple instrucción termina moviendo el PC, saltando bloques o guardando un dato en memoria justo a tiempo."},
+        {reg: "En resumen, me tocó la parte que decide qué pasa, dónde se guarda y hacia dónde brinca el programa, y ya quedó sacado adelante."},
       ]
     },
     {
-      miembro: 'Espinosa de los Monteros López javier Antonio',
-      conclucion: [
+      miembro: 'Espinosa de los Monteros López Javier Antonio',
+      conclusion: [
         {reg: 'Con anterioridad en mi vida estudiantil había estudiado la estructura de un procesador y comprendía hasta cierto punto cómo ejecutaban los ciclos de fetching, operación y guardado de la información, pero mi comprensión era bastante superficial; o al menos de eso me di cuenta al desarrollar el PC, pues conforme avanzaba fui entendiendo el ciclo de mejor forma.'},
         {reg: 'Al diseñar el sistema de fetch, algo que me llamó mucho la atención es cómo, al estar cada instrucción compuesta por 4 bytes (32 bits), el incremento del contador permite avanzar ignorando los dos bits menos significativos para mantener la alineación en memoria; un detalle bastante ingenioso que me lleva a preguntarme si ese tamaño de palabra y salto de 4 en 4 se pensó desde el inicio aprovechando esa propiedad binaria o si se consolidó de forma natural durante la evolución de la arquitectura.'},
         {reg: 'Por otro lado, esta nueva comprensión del funcionamiento interno de un CPU me motiva a explorar cómo operan otras arquitecturas, qué tan similares son entre sí y de qué manera cambian la fórmula para llegar a los mismos resultados por otros caminos.'}
@@ -72,7 +85,7 @@ export const TEAM_EMAILS = [
   },
   {
     text: "rogeliorodriguez6539-sketch",
-    copy: "rogelio.rodriguez6539@alumnos.udg.mx ",
+    copy: "rogelio.rodriguez6539@alumnos.udg.mx",
   },
 ]
 
@@ -90,7 +103,7 @@ export const ORG_LINKS = [
 export const INTRUC = [
   {
     title: "Formato R: add, sub, and, or, slt (opcode = 000000)",
-    cont: "Todas comparten opcode = 6'b000000 (RegDst=1, ALU_Src=0, en_BR=1, ALU_Op=3'b010) y se diferencian por el campo funct[5:0]: add (100000 → ALU_Ctl=010), sub (100010 → 110), and (100100 → 000), or (100101 → 001) y slt (101010 → 111). Escriben el resultado de la ALU en el registro destino rd.",
+    cont: "Todas comparten opcode = 6'b000000 (RegDst=1, ALU_Src=0, en_BR=1, ALU_Op=3'b010) y se diferencian por el campo funct[5:0]: add (100000 → ALU_Ctl=010), sub (100010 → 110), and (100100 → 000), or (100101 → 001) y slt (101010 → 111), expandiéndose a 4 bits en la ALU. Escriben el resultado en el registro destino rd.",
   },
   {
     title: "addi (Add Immediate - Formato I | opcode = 001000)",
@@ -122,14 +135,14 @@ export const INTRUC = [
   },
 ];
 
-export const MEMORIAS = [
+export const MODULOS = [
   {
     title: "Unidad_Control (Tablero de interruptores)",
     cont: "Analiza los 6 bits más significativos de la instrucción (opcode, bits 31:26) para activar o desactivar las señales del datapath: habilita la escritura en registros (en_BR), selecciona entre el segundo registro o el inmediato extendido (ALU_Src), controla la lectura/escritura en memoria (MemRead y MemWrite) y decide si al banco de registros regresa la memoria o la ALU (MemToReg).",
   },
   {
     title: "ALU_Control (Traductor de operaciones)",
-    cont: "Recibe la señal general ALU_Op (3 bits) de la Unidad de Control junto con los 6 bits funct en instrucciones tipo R para generar el código exacto ALU_Ctl (3 bits). Ordena sumar (3'b010) en lw y sw para calcular la dirección base + desplazamiento, y restar (3'b110) en beq para activar la bandera Zero si ambos registros son iguales.",
+    cont: "Recibe la señal general ALU_Op (3 bits) de la Unidad de Control junto con los 6 bits funct en instrucciones tipo R para generar el código exacto ALU_Ctl (3 bits, adaptado a 4 bits al entrar a ALUMIPS). Ordena sumar (3'b010) en lw y sw para calcular la dirección base + desplazamiento, y restar (3'b110) en beq para activar la bandera Zero si ambos registros son iguales.",
   },
   {
     title: "Memoria_Datos",
@@ -142,7 +155,23 @@ export const MEMORIAS = [
   {
     title: "Organización y precarga de memorias (Instrucciones y Datos)",
     cont: "El procesador sigue una arquitectura Harvard con memorias separadas de 32 bits por palabra: la Memoria de Instrucciones (inst_mem) es de solo lectura combinacional direccionada por PC[31:2] y se precarga al inicio de la simulación mediante $readmemh desde un archivo .mem con el código máquina en hexadecimal; la Memoria de Datos (Memoria_Datos) es de lectura combinacional (MemRead) y escritura síncrona (MemWrite) direccionada por palabra mediante Address[7:2].",
-  }
+  },
+  {
+    title: "Program Counter (pc) y Memoria de Instrucciones (inst_mem)",
+    cont: "El registro pc almacena la dirección de 32 bits de la instrucción en curso y se actualiza en cada flanco positivo de reloj (o vuelve a 0x00000000 con reset). Esta dirección alimenta a inst_mem, una memoria ROM combinacional indexada por palabra (PC[31:2]) que entrega los 32 bits de la instrucción actual.",
+  },
+  {
+    title: "Banco de Registros (reg_bank)",
+    cont: "Contiene los 32 registros de propósito general de 32 bits ($0 a $31) con dos puertos de lectura combinacional (rs y rt) y un puerto de escritura síncrona controlado por en_BR. Mantiene el registro $zero ($0) protegido por hardware en 0x00000000 sin importar las señales de escritura.",
+  },
+  {
+    title: "Extensor_Inmediato",
+    cont: "Convierte el campo inmediato de 16 bits (bits 15:0 de la instrucción) a una palabra de 32 bits controlada por ExtOp: replica el bit de signo (bit 15) cuando ExtOp = 1 (addi, slti, lw, sw, beq) o rellena los 16 bits superiores con ceros cuando ExtOp = 0 (andi, ori).",
+  },
+  {
+    title: "ALUMIPS (Unidad Aritmético-Lógica)",
+    cont: "Ejecuta operaciones de 32 bits entre el operando A (rs) y el operando B (rt o inmediato extendido) según el selector ALUctl: AND (0000), OR (0001), suma (0010), resta (0110), comparación con signo slt/slti (0111) y NOR (1100), generando además la bandera Zero = 1 cuando el resultado es 0.",
+  },
 ];
 
 export const SOURCE = [

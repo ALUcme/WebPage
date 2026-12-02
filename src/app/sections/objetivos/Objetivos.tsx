@@ -1,15 +1,15 @@
 import TextBox from "@/app/components/textbox/TextBox";
-import { GObjetive, Objetive1, Objetive2, Objetive3, Objetive4 } from "@/app/constants/texts";
+import { Objetive } from "@/app/constants/lists"; 
 
 export default function Objetivos() {
     return (
         <section id="Objetivos">
             <h2 className={`title line`}>Objetivos:</h2>
-            <TextBox Title="Objetivo general:" Content={GObjetive}/>
-            <TextBox Title="Objetivos individuales:" Content={Objetive1} list={true}/>
-            <TextBox Content={Objetive2} list={true}/>
-            <TextBox Content={Objetive3} list={true}/>
-            <TextBox Content={Objetive4} list={true}/>
+            <TextBox Title="Objetivo general:" Content={Objetive.Objetive}/>
+            <h3 className={`title`}>Objetivos individuales:</h3>
+            {Objetive.points.map(({ obj }, index) => (
+                <TextBox key={index} list={true} Content={obj}/>
+            ))}
         </section>
     )
 }

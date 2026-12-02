@@ -1,10 +1,10 @@
 import TextBox from "../components/textbox/TextBox"
-import { MEMORIAS } from "../constants/lists"
-export default function Memorias() {
+import { MODULOS } from "../constants/lists"
+export default function Modulos() {
     return (
-        <section id="Memorias">
-            <h2 className={`title line`}>Instrucciones:</h2>
-            {MEMORIAS.map(({ title, cont }, index) => (
+        <section id="Modulos">
+            <h2 className={`title line`}>Módulos y Memorias:</h2>
+            {MODULOS.map(({ title, cont }, index) => (
                 <TextBox key={index} Title={title} Content={cont}/>
             ))}
         </section>
