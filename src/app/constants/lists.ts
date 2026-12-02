@@ -1,9 +1,34 @@
 export const HamburgerList = [
-    'Miembros',
-    'Objetivos',
-    'Diagrama',
-    'Concluciones',
-    'Contacto'
+  {
+      dir: './',
+      main: true,
+      name: 'Inicio'
+    },
+    {
+      dir: './#Miembros',
+      main: false,
+      name: 'Miembros'
+    },
+    {
+      dir: './#Objetivos',
+      main: false,
+      name: 'Objetivos'
+    },
+    {
+      dir: './#Diagrama',
+      main: false,
+      name: 'Diagrama'
+    },
+    {
+      dir: './#Concluciones',
+      main: false,
+      name: 'Concluciones'
+    },
+    {
+      dir: './psr',
+      main: true,
+      name: 'PSR'
+    }
 ]
 
 export const integrants = {

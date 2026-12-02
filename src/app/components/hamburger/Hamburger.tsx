@@ -9,22 +9,37 @@ export default function Hamburger(){
     const router = useRouter()
     const [drop, setDrop] = useState(false)
 
+    const handleClick = (dir: string) => {
+        setDrop(false)
+        router.push(dir)
+    }
+
     return(
-        <nav onClick={() => setDrop(true)} id={styles.wrapper} className={drop? '' : `pointer`}>
+        <nav onClick={() => setDrop(!drop)} id={styles.wrapper} className={drop? '' : `pointer`}>
             {drop?
                 <ul id={styles.list} className={styles.inline}>
-                    <li onClick={() => setDrop(false)} className={`${styles.list_item} pointer_conteiner`}><SVGArrow/> Cerrar</li>
-                    {HamburgerList.map((item) => (
-                        <li key={item} className={`${styles.list_item} pointer_conteiner`}>
-                            <a
-                                href={`#${item}`}
-                                onClick={() => setDrop(false)}
-                                className={styles.navLink}
-                            >
-                                {item}
-                            </a>
+                    <li onClick={() => setDrop(!drop)} className={`${styles.list_item} pointer_conteiner`}><SVGArrow/> Cerrar</li>
+                    {HamburgerList.map(({ dir, name, main }) => (
+                        <li 
+                            key={dir} 
+                            className={
+                                main? `${styles.list_item_top} pointer_conteiner` :
+                                `${styles.list_item} pointer_conteiner`
+                            }
+                            onClick={() => handleClick(dir)}
+                        >
+                            {name}
                         </li>
-                    ))}
+                    ))} 
+                    <li className={`${styles.list_item_top} pointer_conteiner`}>
+                        <a 
+                            href="#Contacto"
+                            onClick={() => setDrop(!drop)}
+                            className={styles.navLink}
+                        >
+                            Contacto
+                        </a>
+                    </li>
                 </ul>
             : 
                 <div className={styles.inline} id={styles.hamburger}>
