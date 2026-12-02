@@ -8,12 +8,12 @@ import Tabla from "../sections/tabla/Tabla";
 export default function page() {
     return (
         <main>
-            <Problemas />
-            <Soluciones />
+            <Problemas />       {/* listo */}
+            <Soluciones />      {/* listo */}
             <Memorias />
-            <Instrucciones />
-            <Tabla />
-            <Diagrama />
+            <Instrucciones />   {/* listo */}
+            <Tabla /> 
+            <Diagrama />        {/* listo */}
         </main>
     )
 }

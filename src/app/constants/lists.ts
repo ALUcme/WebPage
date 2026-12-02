@@ -87,3 +87,18 @@ export const ORG_LINKS = [
     linkref: "https://github.com/ALUcme/Procesador",
   },
 ]
+
+export const prblm = [
+  {prblm:''},
+]
+
+export const slcn = [
+  {slcn:''},
+]
+
+export const instruc = [
+  {
+    instruc:'',
+    cont:''
+  },
+]
