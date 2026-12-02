@@ -10,14 +10,24 @@ export const NAV_SECTIONS = [
   },
   {
     dir: "/psr",
-    name: "PSR",
+    name: "Desarrollo",
     links: [
       { dir: "/psr#Problemas", name: "Problemas" },
       { dir: "/psr#Soluciones", name: "Soluciones" },
-      { dir: "/psr#Fuentes", name: "Fuentes" },
-      { dir: "/psr#Concluciones", name: "Concluciones" },
+      { dir: "/psr#Memorias", name: "Memorias" },
+      { dir: "/psr#Instrucciones", name: "Instrucciones" },
+      { dir: "/psr#Tabla", name: "Tabla" },
+      { dir: "/psr#Diagrama", name: "Diagrama" },
     ],
   },
+  {
+    dir: "/rc",
+    name: "Cierre",
+    links: [
+      { dir: "/rc#Concluciones", name: "Concluciones" },
+      { dir: "/rc#Fuentes", name: "Fuentes" },
+    ]
+  }
 ]
 
 export const integrants = {
@@ -26,14 +36,29 @@ export const integrants = {
     'Espinosa de los Monteros López javier Antonio': 'YuzelRose'
 }
 
-export const conclucions = {
-    'Mendoza Maciel Yara Abigail': 
-    '',
-    'Rodríguez López Rogelio Eduardo': 
-    '',
-    'Espinosa de los Monteros López javier Antonio': 
-    'Con la realización de este proyecto me fue más simple comprender el funcionamiento de la arquitectura de computadoras. Anteriormente ya había tenido contacto con el tema, pero no fue hasta esta práctica que mi conocimiento profundizó, pues al inicio solo entendía los ciclos de procesamiento, mas no lo que conllevaban ni cómo se realizaban. Esta práctica logró despertar en mí curiosidad por el funcionamiento interno de otros componentes y posiblemente profundice en ello durante las vacaciones.'
-}
+export const CONCLUCIONES = [
+    {
+      miembro: 'Mendoza Maciel Yara Abigail',
+      conclucion: [
+        {reg: 'Extensión correcta de inmediatos (Extensor_Inmediato): Se comprobó que diferenciar entre extensión con signo (ExtOp = 1) y extensión con ceros (ExtOp = 0) es indispensable en MIPS. Esto permitió operar correctamente constantes negativas en addi y slti, evitando que valores altos en instrucciones lógicas como andi y ori (con el bit 15 en 1) se interpretaran por error como números negativos.'},
+        {reg: 'Operaciones aritméticas, lógicas y de comparación (ALUMIPS): La ALU respondió de forma precisa a los códigos de control (ALUctl), resolviendo tanto operaciones básicas como comparaciones con signo ($signed(A) < $signed(B) en slt/slti) y activando la bandera Zero exactamente cuando la resta da cero para habilitar los saltos condicionales (beq).'},
+        {reg: 'Sincronización y alineación en memoria (Memoria_Datos): Implementar escritura síncrona en el flanco de subida del reloj (MemWrite) y lectura combinacional (MemRead) direccionada por palabra (Address[7:2]) garantizó que las instrucciones sw y lw guardaran y recuperaran datos sin conflictos ni desfases de ciclo.'},
+        {reg: 'Importancia de la validación por etapas (TB_RegistrosI y MIPS_Top_tb): Probar primero los bloques aislados de Formato I permitió detectar y corregir diferencias de ancho de bus (como adaptar los 3 bits de ALU_Control a los 4 bits de ALUMIPS y ajustar ALU_Op a 3 bits para ori y slti) antes de unir todo el procesador en MIPS_Top, logrando que el datapath monociclo ejecutara el programa completo sin errores.'},
+      ]
+    },
+    {
+      miembro: 'Rodríguez López Rogelio Eduardo',
+      conclucion: [
+        {reg: ''}
+      ]
+    },
+    {
+      miembro: 'Espinosa de los Monteros López javier Antonio',
+      conclucion: [
+        {reg: 'Con la realización de este proyecto me fue más simple comprender el funcionamiento de la arquitectura de computadoras. Anteriormente ya había tenido contacto con el tema, pero no fue hasta esta práctica que mi conocimiento profundizó, pues al inicio solo entendía los ciclos de procesamiento, mas no lo que conllevaban ni cómo se realizaban. Esta práctica logró despertar en mí curiosidad por el funcionamiento interno de otros componentes y posiblemente profundice en ello durante las vacaciones.'}
+      ]
+    }
+]
 
 export const TEAM_EMAILS = [
   {
