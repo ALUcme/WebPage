@@ -1,16 +1,17 @@
 .videoWrapper {
-    width: 95%;
+    width: 90%;
     margin: 1.5rem auto;
     border-radius: 1em;
     border: 0.2em solid var(--foreground-secondary);
-    background-color: var(--conteiner);
+    background-color: #000;
     overflow: hidden;
     box-sizing: border-box;
 }
 
 .video {
     width: 100%;
+    aspect-ratio: 16 / 9;
     height: auto;
+    border: none;
     display: block;
 }
-
