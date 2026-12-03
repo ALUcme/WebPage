@@ -66,3 +66,9 @@
     color: var(--green);
     border: solid var(--green) 0.1rem;
 }
+
+@media (max-width: 767px) {
+    .wrapper {
+        width: 90%;
+    }
+}

@@ -2,5 +2,13 @@
     width: 100%;
     display: flex;
     justify-content: space-evenly;
+        align-items: center;
+
     border-bottom: solid var(--foreground) 0.2rem;
+}
+
+@media (max-width: 767px) {
+    .web {
+        flex-direction: column;
+    }
 }

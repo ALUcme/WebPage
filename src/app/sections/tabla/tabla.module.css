@@ -1,19 +1,63 @@
-#table {
+#Tabla {
     width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
 .tableWrapper {
-    margin: 0.5em 0;
     width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    margin: 0.5em 0;
+    box-sizing: border-box;
 }
 
 .table {
     width: 96%;
+    margin: 0 auto;
     font-size: 0.72rem;
+    border-collapse: collapse;
+}
+
+@media (max-width: 767px) {
+
+    .table thead,
+    .table tbody,
+    .table th,
+    .table td,
+    .table tr {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .table thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    .table tr {
+        margin-bottom: 1rem;
+        border: 1px solid var(--foreground-secondary, #666);
+        border-radius: 0.5rem;
+        padding: 0.5rem;
+    }
+
+    .table td {
+        border: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 0.4rem 0.25rem;
+        text-align: left;
+        font-size: 0.78rem;
+    }
+
+    .table td:last-child {
+        border-bottom: none;
+    }
+
+    .table td:nth-of-type(1)::before { content: "Instrucción: "; font-weight: bold; }
+    .table td:nth-of-type(2)::before { content: "Opcode / Funct: "; font-weight: bold; }
+    .table td:nth-of-type(3)::before { content: "Control: "; font-weight: bold; }
+    .table td:nth-of-type(4)::before { content: "Caso: "; font-weight: bold; }
+    .table td:nth-of-type(5)::before { content: "Resultado: "; font-weight: bold; }
 }

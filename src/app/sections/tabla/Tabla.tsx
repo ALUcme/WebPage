@@ -3,7 +3,7 @@ import styles from "./tabla.module.css";
 export default function Tabla() {
   return (
     <section id="Tabla">
-      <h2 className={`title line`}>Tabla Completa de Validación (13 Instrucciones):</h2>
+      <h2 className={`title line`}>Tabla de instrucciones:</h2>
 
       <div className={styles.tableWrapper}>
         <table className={styles.table}>
