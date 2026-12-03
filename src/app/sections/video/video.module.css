@@ -1,6 +1,5 @@
 .videoWrapper {
     width: 95%;
-    max-width: 900px;
     margin: 1.5rem auto;
     border-radius: 1em;
     border: 0.2em solid var(--foreground-secondary);
