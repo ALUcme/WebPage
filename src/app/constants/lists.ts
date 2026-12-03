@@ -5,7 +5,7 @@ export const NAV_SECTIONS = [
     links: [
       { dir: "/#Miembros", name: "Miembros" },
       { dir: "/#Objetivos", name: "Objetivos" },
-      { dir: "/#Diagrama", name: "Diagrama" },
+      { dir: "/#Video", name: "Video" },
     ],
   },
   {
